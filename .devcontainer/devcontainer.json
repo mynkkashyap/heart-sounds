@@ -1,0 +1,24 @@
+{
+  "name": "Heart Sounds Explorer",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "forwardPorts": [5500, 8000],
+  "portsAttributes": {
+    "5500": {
+      "label": "Live Server",
+      "onAutoForward": "openBrowser"
+    },
+    "8000": {
+      "label": "Python HTTP Server",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ritwickdey.LiveServer"],
+      "settings": {
+        "liveServer.settings.root": "/public",
+        "liveServer.settings.port": 5500
+      }
+    }
+  }
+}
