@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heart Sounds Explorer</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="stylesheet" href="./css/reset.css" />
+  <link rel="stylesheet" href="./css/layout.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <img src="./assets/favicon.svg" alt="" class="brand-icon" />
+      <div>
+        <h1>Heart Sounds Explorer</h1>
+        <p class="subtitle">Synthesized auscultation &amp; phonocardiogram reference</p>
+      </div>
+    </div>
+    <span class="disclaimer-badge">Educational synthesis only — not for clinical diagnosis</span>
+  </header>
+
+  <main class="workspace">
+    <!-- Left Column: Live Monitor & Anatomical Diagram -->
+    <section class="column-monitor">
+      <article class="panel pcg-panel">
+        <div class="panel-header">
+          <div>
+            <span class="label">Phonocardiogram (PCG)</span>
+            <h2 id="pcg-sound-name">Normal S1–S2</h2>
+          </div>
+          <span id="status-pill" class="status-pill">Stopped</span>
+        </div>
+
+        <div class="canvas-wrapper">
+          <canvas id="pcg-canvas" aria-label="Real-time phonocardiogram waveform"></canvas>
+        </div>
+
+        <div class="controls">
+          <button id="play-btn" type="button" class="btn-primary">
+            <span aria-hidden="true">▶</span> Play
+          </button>
+
+          <label class="control-group" for="bpm-slider">
+            <span>Heart Rate <strong id="bpm-value">72 BPM</strong></span>
+            <input id="bpm-slider" type="range" min="40" max="130" value="72" />
+          </label>
+
+          <label class="control-group" for="volume-slider">
+            <span>Volume <strong id="volume-value">80%</strong></span>
+            <input id="volume-slider" type="range" min="0" max="100" value="80" />
+          </label>
+        </div>
+      </article>
+
+      <article class="panel map-panel">
+        <div class="panel-header">
+          <div>
+            <span class="label">Auscultation Map</span>
+            <h2>Chest Landmarks</h2>
+          </div>
+          <button id="clear-site-btn" type="button" class="btn-ghost" hidden>
+            Clear site filter
+          </button>
+        </div>
+        <div id="chest-map-container" class="chest-map-container"></div>
+        <p class="map-hint">Click a landmark (A, P, E, T, M) to filter sounds heard best there.</p>
+      </article>
+    </section>
+
+    <!-- Right Column: Clinical Detail & Sound Library -->
+    <section class="column-library">
+      <article id="detail-panel" class="panel detail-panel" aria-live="polite"></article>
+
+      <article class="panel library-panel">
+        <div class="panel-header">
+          <div>
+            <span class="label">Sound Library</span>
+            <h2>Select a Cardiac Sound</h2>
+          </div>
+          <span id="result-count" class="count-badge">9 sounds</span>
+        </div>
+
+        <div id="filter-bar" class="filter-bar" role="tablist" aria-label="Filter by category"></div>
+        <div id="sound-grid" class="sound-grid"></div>
+      </article>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
